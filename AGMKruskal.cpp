@@ -4,7 +4,12 @@
 
 AGMKruskal::AGMKruskal(Grafo* grafo) : ArvoreGeradoraMinima(grafo) {}
 
-//encontra a raiz, faz os nós apontarem diretamente para a raiz, para acelerar a busca 
+//UNION-FIND
+
+/*Função 'encontrar' (Find) do Union-Find.
+Descobre qual é a "raiz" (o líder principal) do conjunto ao qual o vértice 'i' pertence.
+Usa COMPRESSÃO DE CAMINHO: faz os nós apontarem diretamente para a raiz,
+acelerando as próximas buscas.*/
 int AGMKruskal::encontrar(std::vector<Subconjunto>& subconjuntos, int i) {
     // Se o pai de 'i' não é ele mesmo, significa que 'i' não é a raiz
     if (subconjuntos[i].pai != i)
@@ -15,10 +20,10 @@ int AGMKruskal::encontrar(std::vector<Subconjunto>& subconjuntos, int i) {
 
 
 
- /* Junta dois subconjuntos distintos em um único grupo.
- * Usa UNIÃO POR RANK: a árvore menor sempre é pendurada sob a árvore maior
- * para manter a estrutura equilibrada e evitar que fique muito profunda.
- */
+ /*Função 'unificar' (Union) do Union-Find.
+Junta dois subconjuntos distintos em um único grupo.
+Usa UNIÃO POR RANK: a árvore menor sempre é pendurada sob a árvore maior
+para manter a estrutura equilibrada e evitar que fique muito profunda.*/
 void AGMKruskal::unificar(std::vector<Subconjunto>& subconjuntos, int x, int y) {
     int raizX = encontrar(subconjuntos, x);
     int raizY = encontrar(subconjuntos, y);
